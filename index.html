@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCOUNT MANAGER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  background: #101722;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 550px;
+  margin: auto;
+  background: #1c293a;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px #0005;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  color: #43b5ff;
+}
+
+header p {
+  color: #9daabd;
+}
+
+.stats {
+  background: #111d2b;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.stats h2 {
+  color: #43b5ff;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: none;
+  border-radius: 8px;
+}
+
+input {
+  background: #101722;
+  color: white;
+  outline: 1px solid #34465c;
+}
+
+button {
+  background: #1689ce;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0871b4;
+}
+
+.account {
+  background: #111d2b;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.delete {
+  background: #a83232;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>ACCOUNT MANAGER</h1>
+  <p>Менеджер запасных аккаунтов</p>
+</header>
+
+<div class="stats">
+  <span>Всего аккаунтов</span>
+  <h2 id="count">0</h2>
+</div>
+
+<input id="username" placeholder="Ник аккаунта">
+
+<input id="password" type="password" placeholder="Пароль">
+
+<button onclick="addAccount()">+ Добавить аккаунт</button>
+
+<input id="search" placeholder="Поиск аккаунта..." oninput="render()">
+
+<h2>Мои аккаунты</h2>
+
+<div id="accounts"></div>
+
+</div>
+
+<script>
+let accounts = [];
+
+function addAccount() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!username || !password) {
+    alert("Заполни оба поля!");
+    return;
+  }
+
+  accounts.push({ username, password });
+
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+
+  render();
+}
+
+function removeAccount(index) {
+  accounts.splice(index, 1);
+  render();
+}
+
+function render() {
+  const container = document.getElementById("accounts");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  container.innerHTML = "";
+
+  document.getElementById("count").textContent = accounts.length;
+
+  accounts.forEach((account, index) => {
+    if (!account.username.toLowerCase().includes(search)) return;
+
+    const card = document.createElement("div");
+    card.className = "account";
+
+    const name = document.createElement("p");
+    name.textContent = "Ник: " + account.username;
+
+    const pass = document.createElement("p");
+    pass.textContent = "Пароль: " + account.password;
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Удалить";
+    del.onclick = () => removeAccount(index);
+
+    card.append(name, pass, del);
+    container.appendChild(card);
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
